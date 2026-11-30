@@ -1,3 +1,8 @@
+#Reflection
+#1. A Boolean filter checks a condition for every row in one or more columns, creating a True/False mask. It then keeps only the rows where the result is True.
+#2. df["revenue"] uses single brackets and returns a one-dimensional pandas Series: the column’s values along with their index. By contrast, df[["revenue"]] uses double brackets and returns a two-dimensional DataFrame with one column. This difference matters when an operation requires a 2D DataFrame, such as a DataFrame-specific method, a chain of column selections, or a consistent table structure. A Series is better suited for element-by-element or Series-based operations.
+#3. Reproducibility and automation mean writing each data-loading, filtering, calculation, and export step as clear, repeatable code. The code can then be run again on new or updated data, including datasets with more than 5,000 rows, without manual clicks or hidden spreadsheet changes.
+
 import pandas as pd
 
 
@@ -59,7 +64,7 @@ def main() -> None:
     print()
 
     # Exercise 8
-    
+
     df.to_csv("data/explored.csv", index=False)
     print("=== Exercise 8: Saved ===")
     print("Saved data/explored.csv successfully.")
