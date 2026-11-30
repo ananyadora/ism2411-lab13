@@ -42,3 +42,28 @@ def main() -> None:
     print(df.head())
     print("Mean per-unit price:", df["per_unit"].mean())
     print()
+
+    #Exercise 6
+   
+    print("=== Exercise 6: Region Unique & Value Counts ===")
+    print("Unique regions:", df["region"].unique())
+    print("Region value counts:\n", df["region"].value_counts(dropna=False))
+    print()
+
+    # Exercise 7
+
+    subset_df = df[["region", "product", "revenue"]]
+    print("=== Exercise 7: Selected Columns Subset ===")
+    print("Subset shape:", subset_df.shape)
+    print(subset_df.head())
+    print()
+
+    # Exercise 8
+    
+    df.to_csv("data/explored.csv", index=False)
+    print("=== Exercise 8: Saved ===")
+    print("Saved data/explored.csv successfully.")
+
+
+if __name__ == "__main__":
+    main()
